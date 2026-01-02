@@ -3,17 +3,26 @@ import shortid from "shortid";
 async function handleGenerateUrl(req, res) {
   const url = req.body?.url;
   const shortId = shortid.generate();
+  if (!req.user) {
+    return res.redirect("/login");
+  }
   const created_url = await URL.create({
     shortId,
     redirectURL: url,
     clickHistory: [],
+    createdBy: req.user._id,
   });
-  return res.status(201).json({
-    mssg: "Short Id created.",
-    shortId: shortId,
-    complete_url: `http://localhost:8000/url/${shortId}`,
-    url_data: created_url,
+
+  return res.render("home", {
+    id: shortId,
   });
+
+  // return res.status(201).json({
+  //   mssg: "Short Id created.",
+  //   shortId: shortId,
+  //   complete_url: `http://localhost:8000/url/${shortId}`,
+  //   url_data: created_url,
+  // });
 }
 
 async function handleRedirectUrl(req, res) {

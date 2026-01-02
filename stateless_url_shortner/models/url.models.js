@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const urlSchema = new mongoose.Schema(
   {
@@ -16,6 +16,11 @@ const urlSchema = new mongoose.Schema(
         timeStamp: { type: Number },
       },
     ],
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
   },
   { timestamps: true }
 );

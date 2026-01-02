@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Shorten Your URL</h1>
+
+    <form action="/url" method="post">
+      <label for="">Enter yourl</label>
+      <input type="url" name="url" />
+      <button type="submit">Click</button>
+    </form>
+
+    <% if (locals.id) { %>
+    <p><%= id %></p>
+    <% } %>
+    <p></p>
+    <% if (locals.urls) { %>
+    <table>
+      <thead>
+        <th>S. No</th>
+        <th>Short id</th>
+        <th>redirect_url</th>
+        <th>clicks</th>
+      </thead>
+      <tbody>
+        <% urls.forEach((url, index)=> { %>
+        <tr>
+          <td><%= index+1 %></td>
+          <td><%= url.shortId %></td>
+          <td><%= url.shortId %></td>
+          <td><%= url.originalUrl %></td>
+          <td><%= url.clickHistory.length %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </body>
+</html>

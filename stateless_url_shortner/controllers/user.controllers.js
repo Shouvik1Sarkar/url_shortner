@@ -8,11 +8,14 @@ async function handleSignUp(req, res) {
   if (!create_user) {
     return res.status(501).json({ error: "USER not created" });
   }
-  return res.status(201).json({
-    msg: "User Created",
-    user: create_user,
-  });
+  // return res.render("home");
+  return res.redirect("/login");
+  // return res.status(201).json({
+  //   msg: "User Created",
+  //   user: create_user,
+  // });
 }
+
 async function handleLogIn(req, res) {
   const { email, password } = req.body;
 
@@ -26,9 +29,24 @@ async function handleLogIn(req, res) {
     "Shhhhhhh"
   );
   res.cookie("uid", uid);
-  return res.status(201).json({
-    msg: "User found",
-    user: find_user,
+  return res.redirect("/home");
+  // return res.render("home");
+  // return res.status(201).json({
+  //   msg: "User found",
+  //   user: find_user,
+  // });
+}
+
+async function handleLogOut(req, res) {
+  res.clearCookie("uid", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: "Logged out",
   });
 }
-export { handleSignUp, handleLogIn };
+export { handleSignUp, handleLogIn, handleLogOut };
